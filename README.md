@@ -359,7 +359,8 @@ const fiveMinutes = 5 * 60 * 1000;
 | authRequired    | Whether authentication is required. If true, will redirect to login before rendering child components (default: true)                                 |
 | loaderComponent | React component to display while loading auth state. (default: null)                                                                                  |
 | baseUrl         | Must be set to the same baseUrl as in the json config for login/logout to work correctly (default: '')                                                |
-| pollInterval    | Minimum interval in milliseconds between checks if session is still active. Will set authState to 'expired' if session is expired (default: disabled) |
+| pollInterval    | Minimum interval in milliseconds between checks if session is still active. Only runs if the page is visible, as defined by the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Will set authState to 'expired' if session is expired (default: disabled) |
+| pollInBackground    |  Disables the page visibility check, so that the polling also runs in the background. Has no effect if `pollInterval` is not set. (default: false) |
 
 ### useAuthContext
 

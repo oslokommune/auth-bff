@@ -9,6 +9,7 @@ type AuthContextProviderProps = {
   loaderComponent: ReactNode
   baseUrl?: string
   pollInterval?: number
+  pollInBackground?: boolean
 }
 
 export function AuthContextProvider({
@@ -16,7 +17,8 @@ export function AuthContextProvider({
                                       authRequired = false,
                                       loaderComponent = null,
                                       baseUrl = '',
-                                      pollInterval
+                                      pollInterval,
+                                      pollInBackground = false
                                     }: AuthContextProviderProps) {
   const [user, setUser] = useState<AuthContextProps['user']>(undefined)
   const [state, setState] = useState<AuthContextProps['state']>('pending')
@@ -64,10 +66,14 @@ export function AuthContextProvider({
   useEffect(() => {
     if (pollInterval && pollInterval > 0 && state === 'authenticated') {
       startPoller()
-      document.addEventListener('visibilitychange', onVisibilityChange)
+      if(!pollInBackground) {
+        document.addEventListener('visibilitychange', onVisibilityChange)
+      }
       return () => {
         stopPoller()
-        document.removeEventListener('visibilitychange', onVisibilityChange)
+        if(!pollInBackground) {
+          document.removeEventListener('visibilitychange', onVisibilityChange)
+        }
       }
     }
   }, [pollInterval, state])
